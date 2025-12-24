@@ -1,0 +1,49 @@
+2025/12/21 20:16:35 Worker 0 started
+2025/12/21 20:16:35 Worker 2 started
+2025/12/21 20:16:35 Worker 1 started
+2025/12/21 20:16:35 AsyncGoService starting on :8081
+2025/12/21 20:18:33 === createTaskHandler START ===
+2025/12/21 20:18:33 createTaskHandler: Method=POST, URL=/api/tasks
+2025/12/21 20:18:33 createTaskHandler: received task - Type=calculate, Data=35:10:1.0
+2025/12/21 20:18:33 AddTask: creating task - Type=calculate, Data=35:10:1.0
+2025/12/21 20:18:33 AddTask: task task-1766337513614418000 created and stored, queue size: 0
+2025/12/21 20:18:33 createTaskHandler: task created - ID=task-1766337513614418000, Type=calculate, Data=35:10:1.0
+2025/12/21 20:18:33 === createTaskHandler END ===
+2025/12/21 20:18:33 AddTask: goroutine started for task task-1766337513614418000, sending to queue
+2025/12/21 20:18:33 AddTask: Task task-1766337513614418000 added to queue successfully
+2025/12/21 20:18:33 === Worker 0: received task task-1766337513614418000 from queue ===
+2025/12/21 20:18:33 Worker 0: task details - Type=calculate, Data=35:10:1.0, Status=pending
+2025/12/21 20:18:33 === processTask START for task task-1766337513614418000 ===
+2025/12/21 20:18:33 processTask: task.Data='35:10:1.0', task.Type='calculate'
+2025/12/21 20:18:33 processTask: task task-1766337513614418000 status set to 'processing'
+2025/12/21 20:18:33 processTask: task task-1766337513614418000 - simulating calculation (sleeping 5 seconds)
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - calculation simulation complete
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - parsing data string: '35:10:1.0'
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - data string length: 9
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - split into 3 parts: [35 10 1.0]
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - parsed calcOrderId: 35
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - parsed gasId: 10
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - parsed concentration: 1.00
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - final parsed values: calcOrderId=35, gasId=10, concentration=1.00
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - checking conditions: Type='calculate', calcOrderId=35, gasId=10
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - calculating temperature for gasId=10, concentration=1.00
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - calculated resultValue=15.10
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 completed with result: 15.10, result string: Temperature calculated for gas 10 (concentration 1.00%): 15.10°C
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - checking conditions for sending result:
+2025/12/21 20:18:38   - mainServiceURL='http://localhost:8080' (empty=false)
+2025/12/21 20:18:38   - task.Data='35:10:1.0' (empty=false)
+2025/12/21 20:18:38   - calcOrderId=35 (>0=true)
+2025/12/21 20:18:38   - gasId=10 (>0=true)
+2025/12/21 20:18:38 processTask: task task-1766337513614418000 - ALL conditions met for sending result
+2025/12/21 20:18:38 === sendResultToMainService START for task task-1766337513614418000 ===
+2025/12/21 20:18:38 Task task-1766337513614418000: task.Data=35:10:1.0, resultValue=15.10, calcOrderId=35, gasId=10
+2025/12/21 20:18:38 Task task-1766337513614418000: requestBody: calcOrderId=35, gasId=10, result=15.10
+2025/12/21 20:18:38 Task task-1766337513614418000: JSON data: {"results":[{"calcOrderId":35,"gasId":10,"result":15.1}]}
+2025/12/21 20:18:38 Task task-1766337513614418000: sending POST to: http://localhost:8080/api/gas-orders/async-results
+2025/12/21 20:18:38 Task task-1766337513614418000: headers set, token: async123
+2025/12/21 20:18:38 Task task-1766337513614418000: response status: 200
+2025/12/21 20:18:38 Task task-1766337513614418000: response body: {"success":true,"data":"Принято результатов: 1, обновлено заявок: 1","message":null,"error":null}
+2025/12/21 20:18:38 Task task-1766337513614418000: SUCCESS - result successfully sent to main service
+2025/12/21 20:18:38 === sendResultToMainService END for task task-1766337513614418000 ===
+2025/12/21 20:18:38 === processTask END for task task-1766337513614418000 ===
+2025/12/21 20:18:38 === Worker 0: finished processing task task-1766337513614418000 ===
